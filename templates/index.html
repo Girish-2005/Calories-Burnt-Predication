@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Calories Burned Predictor</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f9fa;
+      text-align: center;
+      padding: 30px;
+    }
+    form {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      width: 300px;
+      margin: auto;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin: 8px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #007bff;
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      width: 100%;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    h2 {
+      margin-top: 20px;
+      color: green;
+    }
+  </style>
+</head>
+<body>
+  <h1>🔥 Calories Burned Predictor</h1>
+  <form action="/predict" method="POST">
+    <input type="number" name="age" placeholder="Age" required>
+    <select name="gender" required>
+      <option value="1">Male</option>
+      <option value="0">Female</option>
+    </select>
+    <input type="number" name="height" placeholder="Height (cm)" required>
+    <input type="number" name="weight" placeholder="Weight (kg)" required>
+    <input type="number" name="duration" placeholder="Duration (min)" required>
+    <input type="number" name="heart_rate" placeholder="Heart Rate (bpm)" required>
+    <input type="number" name="body_temp" placeholder="Body Temp (°C)" required>
+    <button type="submit">Predict</button>
+  </form>
+  
+  {% if prediction_text %}
+    <h2>{{ prediction_text }}</h2>
+  {% endif %}
+</body>
+</html>
